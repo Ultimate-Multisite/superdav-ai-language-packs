@@ -54,14 +54,15 @@ The service receives:
 * Requested locale codes, including locales discovered from site, network-site, and user-profile language settings
 * Plugin update-source classification when it is available
 
-The request body does not include the site URL, user IDs, names, email addresses, passwords, site content, posts, comments, or database records. The service receives the connection IP address as part of handling an HTTP request.
+No site URL, domain, site name, admin email, user data or content is sent in the request body or headers; the plugin uses its own fixed User-Agent (superdav-ai-language-packs/<version>). Sent: text domains and versions of eligible public (WordPress.org-hosted) plugins, requested locale codes, and the exact WordPress version for core checks. The service sees the connecting IP address, as with any HTTP request.
 
 The plugin stores its cache and downloaded language packs locally. The service provider's handling, retention, and deletion of request data are governed by its current Privacy Policy and Terms of Use:
 
 * **Service**: translate.ultimatemultisite.com
 * **Purpose**: Check language-pack availability and generate requested translations
-* **Terms of Use**: https://ultimatemultisite.com/terms
-* **Privacy Policy**: https://ultimatemultisite.com/privacy
+* **Terms of Use**: https://ultimatemultisite.com/terms-of-service/
+* **Privacy Policy**: https://ultimatemultisite.com/privacy-policy/
+* **Data Processing Agreement**: https://ultimatemultisite.com/data-processing-agreement/
 
 Deactivate the plugin to stop its external requests.
 
@@ -116,7 +117,7 @@ This plugin fills gaps in WordPress core, plugin, and theme translations. Unlike
 
 = Is my data safe? =
 
-The plugin sends requested locale codes, limited installed-plugin metadata (text domain, version, and update source when available), and the exact WordPress version for core gap checks to the translation service. It does not include the site URL, user IDs, names, email addresses, passwords, site content, posts, comments, or database records in its request body. The service receives the connection IP address as part of handling an HTTP request. Read the linked Privacy Policy and Terms of Use before activating the plugin.
+The plugin sends requested locale codes, text domains and versions of eligible public WordPress.org-hosted plugins, and the exact WordPress version for core gap checks to the translation service. It does not include the site URL, domain, site name, admin email, user data or content in the request body or headers; it uses its own User-Agent. The service sees the connecting IP address, as with any HTTP request. Read the linked Privacy Policy and Terms of Use before activating the plugin.
 
 = What languages are supported? =
 
@@ -146,6 +147,9 @@ The service uses advanced language models to create natural, context-aware trans
 == Changelog ==
 
 = Unreleased =
+- Privacy: Requests and package downloads no longer expose the site URL in the User-Agent header; a fixed plugin User-Agent is used and redirects are disabled.
+- Privacy: Only WordPress.org-hosted plugins are listed in requests (filter: sd_ai_lang_packs_request_plugins); the update-source field is replaced by a boolean and locales are capped at 20.
+- Improved: Privacy notices now describe exactly what is sent.
 - New: Check and install typed, exact-version WordPress core AI gap-fill language packs through the native language-pack updater.
 - Improved: Status and privacy information now distinguish WordPress core activity from plugin coverage.
 
@@ -195,7 +199,7 @@ Initial release. No upgrade necessary.
 
 == Privacy Policy ==
 
-This plugin communicates with translate.ultimatemultisite.com to check language-pack availability and request translations. It sends plugin text domains, plugin versions, plugin update-source classification when available, requested locale codes, and the exact WordPress version for core gap checks. The request body does not include the site URL, user IDs, names, email addresses, passwords, site content, posts, comments, or database records.
+This plugin communicates with translate.ultimatemultisite.com to check language-pack availability and request translations. It sends text domains and versions of eligible public (WordPress.org-hosted) plugins, requested locale codes, and the exact WordPress version for core checks. No site URL, domain, site name, admin email, user data or content is sent in the request body or headers; the plugin uses its own fixed User-Agent (superdav-ai-language-packs/<version>).
 
 The service receives the connection IP address as part of handling an HTTP request. The plugin stores its own cache and downloaded language packs locally; the service provider's processing and retention practices are described in its Privacy Policy: https://ultimatemultisite.com/privacy
 

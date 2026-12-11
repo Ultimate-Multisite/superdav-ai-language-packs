@@ -287,10 +287,25 @@ class Translation_Manager {
 
             $version = $plugin_data['Version'] ?? '1.0.0';
 
+            /**
+             * Filter whether a plugin may be listed in requests to the service.
+             *
+             * Defaults to WordPress.org-hosted plugins only (no Update URI), so
+             * private or custom plugin names are never sent.
+             *
+             * @since 1.0.5
+             * @param bool   $send        Whether to include the plugin.
+             * @param string $textdomain  Plugin text domain.
+             * @param array  $plugin_data Plugin header data.
+             */
+            if (!apply_filters('sd_ai_lang_packs_request_plugins', 'wporg' === $this->get_plugin_source($plugin_data), $textdomain, $plugin_data)) {
+                continue;
+            }
+
             $batch[$textdomain]       = [
                 'textdomain' => $textdomain,
                 'version'    => $version,
-                'source'     => $this->get_plugin_source($plugin_data),
+                'wporg'      => true,
             ];
             $needed_map[$textdomain]  = $needed;
             $slug_map[$textdomain]    = $slug;
@@ -302,7 +317,7 @@ class Translation_Manager {
             return;
         }
 
-        $locale_union = array_values(array_unique($locale_union));
+        $locale_union = array_slice(array_values(array_unique($locale_union)), 0, 20);
         $response = $this->api_client->batch_check_translations(array_values($batch), $locale_union);
 
         if (is_wp_error($response)) {
@@ -594,6 +609,32 @@ class Translation_Manager {
 
         $upgrader = new \Language_Pack_Upgrader(new \Automatic_Upgrader_Skin());
 
+        $api_host  = (string) wp_parse_url((string) apply_filters('sd_ai_lang_packs_api_base', SD_AI_LANG_PACKS_API_BASE), PHP_URL_HOST);
+        $ua_filter = static function ($args, $url) use ($api_host) {
+            $host = (string) wp_parse_url((string) $url, PHP_URL_HOST);
+            if ('' !== $api_host && 0 === strcasecmp($host, $api_host)) {
+                $args['user-agent'] = Translation_API_Client::get_user_agent();
+            }
+            return $args;
+        };
+        add_filter('http_request_args', $ua_filter, 99, 2);
+
+        try {
+            $this->run_package_upgrades($upgrader, $entries);
+        } finally {
+            remove_filter('http_request_args', $ua_filter, 99);
+        }
+    }
+
+    /**
+     * Run language-pack upgrades for validated entries.
+     *
+     * @since 1.0.5
+     * @param \Language_Pack_Upgrader $upgrader Upgrader.
+     * @param array                   $entries  Translation package entries.
+     * @return void
+     */
+    private function run_package_upgrades($upgrader, array $entries): void {
         foreach ($entries as $entry) {
             if (empty($entry['package']) || empty($entry['slug']) || empty($entry['language'])) {
                 continue;

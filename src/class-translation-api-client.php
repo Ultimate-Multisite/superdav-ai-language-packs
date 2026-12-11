@@ -100,14 +100,11 @@ class Translation_API_Client {
 
         $response = wp_remote_post(
             $endpoint,
-            [
-                'timeout'   => $this->timeout,
-                'headers'   => [
-                    'Content-Type' => 'application/json',
-                    'Accept'       => 'application/json',
-                ],
-                'body'      => wp_json_encode($request_body),
-            ]
+            $this->build_request_args(
+                [
+                    'body' => wp_json_encode($request_body),
+                ]
+            )
         );
 
         if (is_wp_error($response)) {
@@ -159,18 +156,15 @@ class Translation_API_Client {
 
         $response = wp_remote_post(
             $endpoint,
-            [
-                'timeout'   => $this->timeout,
-                'headers'   => [
-                    'Content-Type' => 'application/json',
-                    'Accept'       => 'application/json',
-                ],
-                'body'      => wp_json_encode([
-                    'textdomain' => $textdomain,
-                    'version'    => $version,
-                    'locale'     => $locale,
-                ]),
-            ]
+            $this->build_request_args(
+                [
+                    'body' => wp_json_encode([
+                        'textdomain' => $textdomain,
+                        'version'    => $version,
+                        'locale'     => $locale,
+                    ]),
+                ]
+            )
         );
 
         if (is_wp_error($response)) {
@@ -232,12 +226,12 @@ class Translation_API_Client {
 
         $response = wp_remote_get(
             $endpoint,
-            [
-                'timeout' => 10,
-                'headers' => [
-                    'Accept' => 'application/json',
-                ],
-            ]
+            $this->build_request_args(
+                [
+                    'timeout' => 10,
+                    'headers' => ['Accept' => 'application/json'],
+                ]
+            )
         );
 
         if (is_wp_error($response)) {
@@ -290,6 +284,47 @@ class Translation_API_Client {
         }
 
         delete_site_option(self::CACHE_KEYS_OPTION);
+    }
+
+    /**
+     * Fixed, non-identifying User-Agent for requests to the service.
+     *
+     * WordPress's default User-Agent contains the site's home URL, so every
+     * request must override it.
+     *
+     * @since 1.0.5
+     * @return string User-Agent value.
+     */
+    public static function get_user_agent(): string {
+        return 'superdav-ai-language-packs/' . SD_AI_LANG_PACKS_VERSION;
+    }
+
+    /**
+     * Build HTTP request args with a non-identifying User-Agent.
+     *
+     * @since 1.0.5
+     * @param array $args Request arg overrides.
+     * @return array Request args.
+     */
+    private function build_request_args(array $args = []): array {
+        $headers = array_merge(
+            [
+                'Content-Type' => 'application/json',
+                'Accept'       => 'application/json',
+            ],
+            isset($args['headers']) && is_array($args['headers']) ? $args['headers'] : []
+        );
+        unset($args['headers']);
+
+        return array_merge(
+            [
+                'timeout'     => $this->timeout,
+                'redirection' => 0,
+                'user-agent'  => self::get_user_agent(),
+                'headers'     => $headers,
+            ],
+            $args
+        );
     }
 
     /**
