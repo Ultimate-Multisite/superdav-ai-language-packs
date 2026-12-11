@@ -427,12 +427,12 @@ class Admin_Settings {
 					<li><?php esc_html_e( 'Requested locale codes, including locales discovered from site, network-site, and user-profile language settings', 'superdav-ai-language-packs' ); ?></li>
 					<li><?php esc_html_e( 'Plugin update-source classification when it is available', 'superdav-ai-language-packs' ); ?></li>
 				</ul>
-				<p><?php esc_html_e( 'The request body does not include the site URL, user IDs, names, email addresses, passwords, site content, posts, comments, or database records. The service receives the connection IP address as part of handling an HTTP request.', 'superdav-ai-language-packs' ); ?></p>
+				<p><?php esc_html_e( 'No site URL, domain, site name, admin email, user data or content is sent in the request body or headers; the plugin uses its own User-Agent. Sent: text domains and versions of eligible public plugins, locale codes, and the WordPress version for core checks. The service sees the connecting IP address, as with any HTTP request.', 'superdav-ai-language-packs' ); ?></p>
 				<p><?php esc_html_e( 'The plugin stores its cache and downloaded language packs locally. The service provider handles request data under its current terms and privacy policy.', 'superdav-ai-language-packs' ); ?></p>
 				<p class="sd-ai-lang-packs-muted">
-					<a href="<?php echo esc_url( 'https://ultimatemultisite.com/terms' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Terms of Use', 'superdav-ai-language-packs' ); ?></a>
+					<a href="<?php echo esc_url( 'https://ultimatemultisite.com/terms-of-service/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Terms of Use', 'superdav-ai-language-packs' ); ?></a>
 					<?php echo esc_html_x( '·', 'separator between external policy links', 'superdav-ai-language-packs' ); ?>
-					<a href="<?php echo esc_url( 'https://ultimatemultisite.com/privacy' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy Policy', 'superdav-ai-language-packs' ); ?></a>
+					<a href="<?php echo esc_url( 'https://ultimatemultisite.com/privacy-policy/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy Policy', 'superdav-ai-language-packs' ); ?></a>
 				</p>
 				<p class="sd-ai-lang-packs-muted"><?php esc_html_e( 'Deactivate the plugin to stop its external requests.', 'superdav-ai-language-packs' ); ?></p>
 			</div>

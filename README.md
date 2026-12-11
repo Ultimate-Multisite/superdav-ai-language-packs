@@ -170,9 +170,8 @@ Translations are prioritized based on plugin popularity:
 
 ## Privacy
 
-- The translation service receives plugin text domains, installed versions, update-source classification when available, requested locale codes, and the exact WordPress version for core gap checks.
-- The request body does not include the site URL, user IDs, names, email addresses, passwords, site content, posts, comments, or database records. The service receives the connection IP address as part of handling an HTTP request.
-- The plugin stores its cache and downloaded language packs locally. The service provider's handling, retention, and deletion of request data are governed by its [Privacy Policy](https://ultimatemultisite.com/privacy) and [Terms of Use](https://ultimatemultisite.com/terms).
+- No site URL, domain, site name, admin email, user data or content is sent in the request body or headers; the plugin uses its own fixed User-Agent (superdav-ai-language-packs/<version>). Sent: text domains and versions of eligible public (WordPress.org-hosted) plugins, requested locale codes, and the exact WordPress version for core checks. The service sees the connecting IP address, as with any HTTP request.
+- The plugin stores its cache and downloaded language packs locally. The service provider's handling, retention, and deletion of request data are governed by its [Privacy Policy](https://ultimatemultisite.com/privacy-policy/), [Terms of Service](https://ultimatemultisite.com/terms-of-service/) and [DPA](https://ultimatemultisite.com/data-processing-agreement/).
 - Deactivate the plugin to stop its external requests.
 - The optional sponsorship and coverage-request links open GitHub only when an administrator clicks them. The plugin does not append the site URL, installed-product list, locale list, or other site data to those links.
 
